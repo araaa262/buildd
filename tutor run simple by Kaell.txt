@@ -1,0 +1,97 @@
+upload file dari file lu kasih izin dulu kaya gini.
+
+termux-setup-storage
+
+nah lalu sesuaikan tata letak file lo kalau gue sih gini
+
+scp -r /storage/emulated/0/Download/Web2apk/ root@129.212.189.251:/root/
+
+nah angka itu ipvps lu sat
+nah lalu masuk ke folder nya
+
+cd Web2apk
+
+lanjut ke bawah tutor nya
+━━━━━━━━━━━━━━━━━━━━━━
+
+1. Beri izin eksekusi dan jalankan scriptnya:
+
+chmod +x scripts/setup-vps.sh
+./scripts/setup-vps.sh
+
+(Tunggu proses ini sampai selesai, lumayan makan waktu karena dia download banyak bahan).
+━━━━━━━━━━━━━━━━━━━━━━
+
+2. Kalau udah selesai, install modul Node.js-nya:
+
+npm install
+
+LANGKAH 3: Install Telegram Local API (Biar limit 2GB)
+Karena tadi di script tadi pakai API_ID, kita install server lokal Telegramnya sekarang.
+━━━━━━━━━━━━━━━━━━━━━━
+
+1. Beri izin scriptnya:
+
+chmod +x scripts/setup-local-api.sh
+━━━━━━━━━━━━━━━━━━━━━━
+2. Jalankan script ini (ganti angka dan hurufnya pakai API ID dan API Hash lu sendiri):
+
+sudo ./scripts/setup-local-api.sh GANTI_JADI_API_ID_LU GANTI_JADI_API_HASH_LU
+
+Contoh ketiknya: sudo ./scripts/setup-local-api.sh 1234567 8f7a3b2c1d4e5f6a7b8c...
+(Tungguin lagi, ini nge-build program C++ asli dari Telegram).
+━━━━━━━━━━━━━━━━━━━━━━
+
+1. Generate 2 Kode Rahasia! Jalankan dua perintah ini satu per satu dan copy/simpan hasilnya:
+
+node -e "console.log(require('crypto').randomUUID())"
+━━━━━━━━━━━━━━━━━━━━━━
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+━━━━━━━━━━━━━━━━━━━━━━
+
+2. Buka file .env untuk diedit:
+
+nano .env
+━━━━━━━━━━━━━━━━━━━━━━
+ 
+ 3. Sesuaikan isinya persis seperti ini (Edit pakai panah keyboard, isi yang kapital):
+ 
+BOT_TOKEN=TOKEN_DARI_BOTFATHER_LU
+ADMIN_IDS=ID_TELEGRAM_LU
+REQUIRED_CHANNEL=
+
+WEB_HOST=0.0.0.0
+WEB_PORT=3000
+WEB_URL=http://IP_VPS_LU:3000
+
+LOCAL_API_URL=http://localhost:8081
+API_ID=API_ID_LU_YANG_TADI
+API_HASH=API_HASH_LU_YANG_TADI
+
+MAX_CONCURRENT_BUILDS=1
+
+ALLOWED_DOMAINS=localhost,127.0.0.1,IP_VPS_LU
+SERVER_LICENSE_KEY=HASIL_RANDOM_UUID_TADI
+ANTI_CLONE_SECRET=HASIL_RANDOM_BYTES_TADI
+
+Simpan file: Tekan CTRL + X, lalu ketik Y, lalu tekan ENTER
+
+LANGKAH 5: Jalankan Bot 24 Jam
+Terakhir, kita nyalain botnya pakai PM2 biar gak mati walaupun terminal SSH lu ditutup.
+━━━━━━━━━━━━━━━━━━━━━━
+
+1. Start botnya:
+
+pm2 start src/bot.js --name "web2apk"
+━━━━━━━━━━━━━━━━━━━━━━
+
+2. Simpan settingan PM2 biar otomatis nyala kalau VPS di-restart:
+
+pm2 startup
+pm2 save
+━━━━━━━━━━━━━━━━━━━━━━
+
+3. Cek log untuk memastikan bot jalan lancar tanpa tulisan error merah:
+
+pm2 logs web2apk
+━━━━━━━━━━━━━━━━━━━━━━
